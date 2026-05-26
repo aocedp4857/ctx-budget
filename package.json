@@ -1,0 +1,17 @@
+{
+  "name": "ctx-budget",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Plan context windows by allocating token budgets across sections.",
+  "author": "Owen Mercer",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "plan": "node --experimental-strip-types src/cli.ts",
+    "test": "node --test --experimental-strip-types tests/",
+    "check": "node --experimental-strip-types --check src/cli.ts && node --experimental-strip-types --check src/plan.ts && node --experimental-strip-types --check src/tokens.ts"
+  }
+}
