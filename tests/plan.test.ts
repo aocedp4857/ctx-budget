@@ -73,3 +73,18 @@ test("duplicate section names are rejected", () => {
   const plan = parsePlan("window = 100\n[section a]\n[section a]\n");
   assert.throws(() => allocate(plan), /duplicate section "a"/);
 });
+
+test("a plan without reserve still fills the window", () => {
+  const plan = parsePlan("window = 1000\n[section a]\nweight = 1\n[section b]\nweight = 1\n");
+  const rows = allocate(plan);
+  assert.equal(availableTokens(plan), 1000);
+  assert.equal(rows.reduce((sum, row) => sum + row.tokens, 0), 1000);
+});
+
+test("a window override shrinks the available budget", () => {
+  const plan = parsePlan(SAMPLE);
+  plan.window = 2048;
+  assert.equal(availableTokens(plan), 1536);
+  const total = allocate(plan).reduce((sum, row) => sum + row.tokens, 0);
+  assert.equal(total, 1536);
+});
